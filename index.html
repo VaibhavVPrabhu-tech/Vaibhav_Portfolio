@@ -2205,9 +2205,7 @@
     }
 
     @media (max-width: 520px) {
-      #viewResumeTopBtn {
-        display: none !important;
-      }
+
     }
 
     @media (max-width: 640px) {
@@ -2719,8 +2717,14 @@
         text-overflow: ellipsis;
       }
 
-      .nav-btn:not(#commLinkBtn):not(#tocBtn) {
+      .nav-btn-text {
         display: none !important;
+      }
+      .nav-btn {
+        padding: 6px 8px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+        justify-content: center !important;
       }
 
       .prestige-badge {
@@ -2785,21 +2789,27 @@
           <path d="M3 12h18M12 3v18"/>
           <path d="M7 3v6l2.5-1.5L12 9V3" fill="currentColor" opacity="0.6"/>
         </svg>
-        CHAPTERS
+        <span class="nav-btn-text">CHAPTERS</span>
       </button>
-      <button class="nav-btn" id="viewResumeTopBtn" onclick="comicEngine.toggleModal(comicEngine.resumeModal)" title="View Resume">
+      <button class="nav-btn" id="viewResumeTopBtn" onclick="comicEngine.openResumeModal()" title="View & Download Official Resume">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 4v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6a2 2 0 0 0-2 2z"/>
           <path d="M14 2v6h6M8 13h8M8 17h5"/>
         </svg>
-        RESUME
+        <span class="nav-btn-text">RESUME</span>
       </button>
+      <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="nav-btn" id="githubTopBtn" title="GitHub Profile: VaibhavVPrabhu-tech">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span class="nav-btn-text">GITHUB</span>
+      </a>
       <button class="nav-btn nav-btn-gold" id="commLinkBtn" title="Direct Contact Links">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2v20M12 2l4 5H8l4-5z"/>
           <path d="M6 10a8 8 0 0 1 12 0M3 14a13 13 0 0 1 18 0M8 22l4-7 4 7"/>
         </svg>
-        CONTACT
+        <span class="nav-btn-text">CONTACT</span>
       </button>
     </div>
   </header>
@@ -3236,7 +3246,7 @@
                   </svg>
                   COPY EMAIL
                 </button>
-                <a href="https://www.linkedin.com/in/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-pill-link" style="border-color:#0077b5; color:#4dabf7;">
+                <a href="https://www.linkedin.com/in/vaibhav-v-prabhu-005a35386?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="comic-pill-link" style="border-color:#0077b5; color:#4dabf7;">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.77v8.37H6.46v-8.37M7.85 6.2a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
                   </svg>
@@ -3625,7 +3635,7 @@
           </button>
         </div>
 
-        <a href="https://www.linkedin.com/in/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-pill-link" style="border-color:#0077b5; color:#4dabf7; font-size: 13.5px; padding: 10px 16px;">
+        <a href="https://www.linkedin.com/in/vaibhav-v-prabhu-005a35386?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="comic-pill-link" style="border-color:#0077b5; color:#4dabf7; font-size: 13.5px; padding: 10px 16px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.77v8.37H6.46v-8.37M7.85 6.2a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
           </svg>
@@ -3793,7 +3803,7 @@
             </svg>
             OFFICIAL RESUME
           </button>
-          <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+          <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -3870,7 +3880,7 @@
         </div>
 
         <div style="display: flex; gap: 8px; margin: 8px 0 12px 0; flex-wrap: wrap;">
-          <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 11px; padding: 5px 10px; text-decoration: none; color: #fff;">
+          <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 11px; padding: 5px 10px; text-decoration: none; color: #fff;">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -4062,13 +4072,13 @@
       </div>
 
       <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn btn-primary" style="font-size: 12.5px;">
+        <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn btn-primary" style="font-size: 12.5px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
           GITHUB REPOSITORY
         </a>
-        <button class="comic-action-btn" onclick="comicEngine.copyToClipboard('https://github.com/vaibhav-v-prabhu', 'Kuteera Repo Link')" style="font-size: 12.5px;">
+        <button class="comic-action-btn" onclick="comicEngine.copyToClipboard('https://github.com/VaibhavVPrabhu-tech', 'Kuteera Repo Link')" style="font-size: 12.5px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/>
             <circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>
@@ -4120,7 +4130,7 @@
         </div>
 
         <div style="display: flex; gap: 8px; margin: 8px 0 12px 0; flex-wrap: wrap;">
-          <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 11px; padding: 5px 10px; text-decoration: none; color: #fff;">
+          <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 11px; padding: 5px 10px; text-decoration: none; color: #fff;">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -4268,13 +4278,13 @@
       </div>
 
       <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn btn-primary" style="font-size: 12.5px;">
+        <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn btn-primary" style="font-size: 12.5px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
           GITHUB REPOSITORY
         </a>
-        <button class="comic-action-btn" onclick="comicEngine.copyToClipboard('https://github.com/vaibhav-v-prabhu', 'Night Guardian Repo Link')" style="font-size: 12.5px;">
+        <button class="comic-action-btn" onclick="comicEngine.copyToClipboard('https://github.com/VaibhavVPrabhu-tech', 'Night Guardian Repo Link')" style="font-size: 12.5px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/>
             <circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>
@@ -4327,7 +4337,7 @@
         </div>
 
         <div style="display: flex; gap: 8px; margin: 8px 0 12px 0; flex-wrap: wrap;">
-          <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 11px; padding: 5px 10px; text-decoration: none; color: #fff;">
+          <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn" style="font-size: 11px; padding: 5px 10px; text-decoration: none; color: #fff;">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -4418,13 +4428,13 @@
       </div>
 
       <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="https://github.com/vaibhav-v-prabhu" target="_blank" rel="noopener noreferrer" class="comic-action-btn btn-primary" style="font-size: 12.5px;">
+        <a href="https://github.com/VaibhavVPrabhu-tech" target="_blank" rel="noopener noreferrer" class="comic-action-btn btn-primary" style="font-size: 12.5px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
           GITHUB REPOSITORY
         </a>
-        <button class="comic-action-btn" onclick="comicEngine.copyToClipboard('https://github.com/vaibhav-v-prabhu', 'SDVA Repo Link')" style="font-size: 12.5px;">
+        <button class="comic-action-btn" onclick="comicEngine.copyToClipboard('https://github.com/VaibhavVPrabhu-tech', 'SDVA Repo Link')" style="font-size: 12.5px;">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/>
             <circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>
@@ -4846,8 +4856,8 @@
         document.getElementById('closeTocBtn')?.addEventListener('click', () => this.closeModals());
         document.getElementById('commLinkBtn')?.addEventListener('click', () => this.toggleModal(this.commLinkModal));
         document.getElementById('closeCommLinkBtn')?.addEventListener('click', () => this.closeModals());
-        document.getElementById('viewResumeBtn')?.addEventListener('click', () => this.toggleModal(this.resumeModal));
-        document.getElementById('viewResumeTopBtn')?.addEventListener('click', () => this.toggleModal(this.resumeModal));
+        document.getElementById('viewResumeBtn')?.addEventListener('click', () => this.openResumeModal());
+        // viewResumeTopBtn handled via onclick=openResumeModal()
         document.getElementById('closeResumeBtn')?.addEventListener('click', () => this.closeModals());
 
         // Backdrop click to close modals
@@ -4916,6 +4926,14 @@
             else this.prev();
           }
         }, { passive: true });
+      }
+
+      openResumeModal() {
+        this.closeModals();
+        if (this.resumeModal) {
+          this.resumeModal.classList.add('active');
+          if (this.audio) this.audio.playComicPop();
+        }
       }
 
       openSkillsModal() {
