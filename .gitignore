@@ -1,0 +1,13 @@
+# Environment & System files
+.DS_Store
+Thumbs.db
+*.log
+
+# Backups & Temp
+*.bak*
+*.pre_*
+*.tmp
+
+# Scratch & tooling
+scratch/
+.system_generated/

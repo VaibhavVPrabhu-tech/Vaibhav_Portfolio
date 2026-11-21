@@ -1,0 +1,11 @@
+# Backups and temporary files
+*.bak*
+*.pre_*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Documentation & Scratch
+scratch/
+*.md
