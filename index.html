@@ -736,7 +736,7 @@
       height: 100%;
       flex: 1;
       overflow: hidden;
-      background-color: #000000;
+      background-color: #050505;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -745,8 +745,7 @@
     .panel-art-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center;
+      object-fit: cover;
       display: block;
       transition: transform 0.5s ease;
     }
@@ -2194,48 +2193,6 @@
       .status-text-compact { display: inline !important; }
     }
 
-    @media (max-width: 768px) {
-      .status-text-compact { display: none !important; }
-      .availability-badge {
-        padding: 5px;
-        border-radius: 50%;
-      }
-      .navbar-title {
-        font-size: 19px;
-      }
-    }
-
-    @media (max-width: 520px) {
-
-    }
-
-    @media (max-width: 640px) {
-      .top-navbar {
-        padding: 0 10px;
-        height: 50px;
-      }
-      .navbar-title {
-        font-size: 15px;
-        letter-spacing: 0.8px;
-      }
-      .prestige-badge {
-        padding: 2px 5px;
-      }
-      .prestige-badge-top { font-size: 6px; }
-      .prestige-badge-main { font-size: 10px; }
-      .page-counter-box {
-        padding: 3px 6px;
-        font-size: 11px;
-      }
-      .panel-counter-box {
-        display: none !important;
-      }
-      .nav-btn {
-        padding: 4px 8px;
-        font-size: 11px;
-      }
-    }
-
     /* Kuteera 3-Role View Tabs */
     .kuteera-tabs {
       display: flex;
@@ -2430,48 +2387,188 @@
       background: rgba(230, 184, 0, 0.08);
     }
 
+    /* ==========================================================================
+       RESPONSIVE & MOBILE ENGINE (900px, 768px, 640px, 480px & Landscape)
+       Architected for zero clipping, perfect widescreen aspect ratios & touch UX
+       ========================================================================== */
     @media (max-width: 900px) {
+      .comic-page {
+        width: 96vw !important;
+        max-width: 96vw !important;
+        height: calc(100vh - var(--topbar-height) - var(--hud-bottom-height) - 10px) !important;
+        height: calc(100dvh - var(--topbar-height) - var(--hud-bottom-height) - 10px) !important;
+        max-height: none !important;
+        padding: 6px !important;
+        box-sizing: border-box !important;
+      }
+
       #page-1 {
-        max-width: 94vw;
-        height: auto;
-        min-height: 70vh;
+        max-width: 96vw !important;
+        height: calc(100vh - var(--topbar-height) - var(--hud-bottom-height) - 10px) !important;
+        height: calc(100dvh - var(--topbar-height) - var(--hud-bottom-height) - 10px) !important;
+      }
+      .cover-prestige-card {
+        height: 100% !important;
+        overflow: hidden !important;
       }
       .cover-spread-layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
-        gap: 12px;
-        overflow-y: auto;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto 1fr !important;
+        gap: 10px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        height: 100% !important;
       }
       .cover-right-stage {
-        height: 280px;
-        max-height: 42vh;
-        order: -1;
-        padding: 8px;
+        height: 250px !important;
+        max-height: 38vh !important;
+        max-height: 38dvh !important;
+        order: -1 !important;
+        padding: 6px !important;
+        flex-shrink: 0 !important;
       }
       .cover-left-column {
-        border-right: none;
-        border-bottom: 2px solid var(--accent-red);
-        padding: 14px 12px;
+        border-right: none !important;
+        border-bottom: none !important;
+        padding: 10px 8px !important;
+        overflow-y: visible !important;
       }
-      #page-2, #page-3, #page-6 {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
+      .cover-main-headline { font-size: 24px !important; }
+      .narrator-text { font-size: 11.5px !important; }
+
+      /* In Guided View on tablet/mobile, active panel takes full screen cleanly */
+      body:not(.full-page-mode) #page-4 .comic-panel.inactive-panel,
+      body:not(.full-page-mode) #page-2 .comic-panel.inactive-panel,
+      body:not(.full-page-mode) #page-3 .comic-panel.inactive-panel,
+      body:not(.full-page-mode) #page-6 .comic-panel.inactive-panel {
+        display: none !important;
       }
-      .availability-badge .status-text { display: none; }
-      .availability-badge { padding: 4px; border-radius: 50%; }
-      .navbar-title { font-size: 17px; }
-      .comic-page { height: 75vh; padding: 8px; }
-      #page-4 {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1.2fr 0.9fr 0.9fr;
+
+      body:not(.full-page-mode) #page-4 .comic-panel.active-panel,
+      body:not(.full-page-mode) #page-2 .comic-panel.active-panel,
+      body:not(.full-page-mode) #page-3 .comic-panel.active-panel,
+      body:not(.full-page-mode) #page-6 .comic-panel.active-panel {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 / -1 !important;
+        height: 100% !important;
       }
-      #page-4 .panel-span-2 { grid-column: span 1; }
-      .narrator-text { font-size: 12px; }
-      .cover-main-headline { font-size: 26px; }
+
+      /* Full Page Mode on tablets & mobile: Vertical Stack with Clean Scrolling */
+      body.full-page-mode .comic-page {
+        height: auto !important;
+        max-height: calc(100vh - var(--topbar-height) - var(--hud-bottom-height) - 10px) !important;
+        max-height: calc(100dvh - var(--topbar-height) - var(--hud-bottom-height) - 10px) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        padding: 8px !important;
+      }
+      body.full-page-mode .comic-panel {
+        width: 100% !important;
+        flex-shrink: 0 !important;
+        height: auto !important;
+      }
+      body.full-page-mode .panel-art-frame {
+        max-height: 42vh !important;
+      }
+
+      /* Master Widescreen Art Containment: Never Crop or Over-Zoom */
+      .panel-art-img {
+        object-fit: contain !important;
+        object-position: center !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+      }
+
+      .comic-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        overflow: hidden !important;
+      }
+
+      .panel-art-frame {
+        width: 100% !important;
+        flex: 0 0 auto !important;
+        background: #030303 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      /* 16:9 Aspect Ratio Widescreen Panels (Training, Night Guardian Sentinel, SDVA Splash, Epilogue) */
+      #page-2 .panel-art-frame,
+      #page-4 #p4-panel-1 .panel-art-frame,
+      #page-5 .panel-art-frame,
+      #page-6 .panel-art-frame {
+        aspect-ratio: 16 / 9 !important;
+        max-height: 48vh !important;
+        max-height: 48dvh !important;
+      }
+
+      /* 4:3 Aspect Ratio Panels (Kuteera, Night Guardian Tripwire & Digital Timer) */
+      #page-3 .panel-art-frame,
+      #page-4 #p4-panel-2 .panel-art-frame,
+      #page-4 #p4-panel-3 .panel-art-frame {
+        aspect-ratio: 4 / 3 !important;
+        max-height: 46vh !important;
+        max-height: 46dvh !important;
+      }
+
+      /* Narrator Box: Fills remaining panel space with smooth touch scroll if needed */
+      .narrator-box {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        margin: 6px 8px 8px 8px !important;
+        padding: 8px 10px !important;
+      }
+
+      /* Back Cover Classified Dossier */
+      #page-7 {
+        max-height: none !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      #page-7 .dossier-panel {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-y: visible !important;
+      }
+      .dossier-layout-body {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto !important;
+        gap: 10px !important;
+        padding: 8px !important;
+        overflow: visible !important;
+      }
+      .dossier-right-portrait {
+        height: 180px !important;
+        max-height: 28vh !important;
+        max-height: 28dvh !important;
+        order: -1 !important;
+      }
+      .dossier-header-badge {
+        top: 8px !important;
+        right: 8px !important;
+        font-size: 10px !important;
+        padding: 2.5px 8px !important;
+        letter-spacing: 1px !important;
+      }
+      #p7-panel-1 .panel-tag {
+        max-width: calc(100% - 150px) !important;
+      }
     }
 
     @media (max-width: 768px) {
-      /* Disable invisible side click-zones on touch screens so edge taps & scrolling are 100% free */
+      /* Disable invisible desktop side click-zones on touch screens */
       .click-zone {
         display: none !important;
       }
@@ -2486,114 +2583,29 @@
         font-size: 11px;
       }
 
-      /* Mobile Comic Art Framing: Ensure 100% visible artwork with no cropping */
-      .panel-art-img {
-        object-fit: contain !important;
-        object-position: center !important;
-      }
-
-      .panel-art-frame {
-        width: 100%;
-        background: #000000 !important;
-      }
-
-      #page-2 .panel-art-frame,
-      #page-5 .panel-art-frame,
-      #page-6 .panel-art-frame {
-        max-height: 48vh;
-        aspect-ratio: 16 / 9;
-        flex: 0 0 auto;
-      }
-
-      #page-3 .panel-art-frame {
-        max-height: 46vh;
-        aspect-ratio: 4 / 3;
-        flex: 0 0 auto;
-      }
-
-      #page-4 .panel-art-frame {
-        flex: 0 0 auto;
-      }
-
-      #p4-panel-1 .panel-art-frame {
-        max-height: 48vh;
-        aspect-ratio: 16 / 9;
-      }
-
-      #p4-panel-2 .panel-art-frame,
-      #p4-panel-3 .panel-art-frame {
-        max-height: 46vh;
-        aspect-ratio: 4 / 3;
-      }
-
-      #page-2 .narrator-box,
-      #page-3 .narrator-box,
-      #page-4 .narrator-box,
-      #page-5 .narrator-box,
-      #page-6 .narrator-box {
-        flex: 1;
-        overflow-y: auto;
-        margin: 6px 8px 8px 8px;
-      }
-
-      /* Prevent tag and tech-spec button collision on narrow mobile screens */
+      /* Panel Tags & Tech Spec Buttons: Zero Collision */
       .panel-tag {
-        font-size: 10px;
-        padding: 3px 6px;
-        max-width: calc(100% - 130px);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        top: 8px !important;
+        left: 8px !important;
+        font-size: 9.5px !important;
+        padding: 2.5px 6px !important;
+        max-width: calc(100% - 135px) !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        z-index: 25 !important;
       }
 
       .panel-tech-spec-btn {
-        font-size: 10px;
-        padding: 3px 8px;
+        top: 8px !important;
+        right: 8px !important;
+        font-size: 10px !important;
+        padding: 3px 8px !important;
+        z-index: 25 !important;
       }
 
-      .navbar-title { font-size: 14px; letter-spacing: 0.8px; }
-      .nav-btn { padding: 4px 7px; font-size: 11px; }
-      .page-counter-box { font-size: 11px; padding: 3px 6px; }
-      .comic-page {
-        width: 96vw;
-        height: calc(100vh - var(--topbar-height) - var(--hud-bottom-height) - 10px);
-        max-height: none;
-        padding: 6px;
-      }
-
-      /* In Guided View on mobile, active panel takes full screen cleanly! */
-      body:not(.full-page-mode) #page-4 .comic-panel.inactive-panel,
-      body:not(.full-page-mode) #page-2 .comic-panel.inactive-panel,
-      body:not(.full-page-mode) #page-3 .comic-panel.inactive-panel,
-      body:not(.full-page-mode) #page-6 .comic-panel.inactive-panel {
-        display: none !important;
-      }
-
-      body:not(.full-page-mode) #page-4 .comic-panel.active-panel,
-      body:not(.full-page-mode) #page-2 .comic-panel.active-panel,
-      body:not(.full-page-mode) #page-3 .comic-panel.active-panel,
-      body:not(.full-page-mode) #page-5 .comic-panel.active-panel,
-      body:not(.full-page-mode) #page-6 .comic-panel.active-panel {
-        grid-column: 1 / -1 !important;
-        grid-row: 1 / -1 !important;
-        height: 100% !important;
-      }
-
-      #page-7 { max-height: none; overflow-y: auto; }
-      .dossier-layout-body {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
-        gap: 12px;
-        padding: 10px;
-        overflow-y: auto;
-      }
-      .dossier-right-portrait {
-        height: 220px;
-        order: -1;
-      }
-      .hud-chapter-title { font-size: 12px; }
-      .comic-action-btn { padding: 5px 9px; font-size: 12px; }
-      .hud-controls-left, .hud-controls-right { gap: 4px; }
+      .status-text-compact { display: none !important; }
+      .availability-badge { display: none !important; }
     }
   
     /* ==========================================================================
@@ -2730,8 +2742,120 @@
 
 
 
-    /* Mobile Bottom-Sheet Modals (<= 640px) */
     @media (max-width: 640px) {
+      /* Top Navbar: Zero-Collision Compact Layout */
+      .top-navbar {
+        padding: 0 8px !important;
+        height: calc(48px + env(safe-area-inset-top, 0px)) !important;
+        gap: 6px !important;
+      }
+
+      .nav-left {
+        gap: 6px !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+      }
+
+      .navbar-title {
+        font-size: 15px !important;
+        letter-spacing: 0.5px !important;
+        max-width: 140px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
+
+      .prestige-badge {
+        padding: 2px 5px !important;
+      }
+      .prestige-badge-top { font-size: 6px !important; }
+      .prestige-badge-main { font-size: 10.5px !important; }
+
+      .nav-right {
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .page-counter-box {
+        font-size: 10.5px !important;
+        padding: 2px 5px !important;
+        margin-right: 0 !important;
+      }
+      .panel-counter-box {
+        display: none !important;
+      }
+
+      .nav-btn-text {
+        display: none !important;
+      }
+
+      .nav-btn {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 4px !important;
+      }
+
+      /* Bottom HUD: Fluid, readable, easy touch targets */
+      .bottom-hud {
+        height: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 0 8px calc(env(safe-area-inset-bottom, 0px)) 8px !important;
+        gap: 6px !important;
+      }
+
+      .hud-controls-left, .hud-controls-right {
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .hud-controls-center {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: 0 4px !important;
+      }
+
+      .hud-chapter-title {
+        font-size: 11px !important;
+        letter-spacing: 0.3px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+
+      .panel-dots-container {
+        gap: 4px !important;
+      }
+      .panel-dot {
+        width: 7px !important;
+        height: 7px !important;
+      }
+
+      #prevBtn, #nextBtn {
+        padding: 5px 10px !important;
+        font-size: 11.5px !important;
+        min-height: 36px !important;
+      }
+
+      #hudSfxBtn {
+        width: 32px !important;
+        height: 32px !important;
+        padding: 4px !important;
+        min-height: 32px !important;
+      }
+
+      .comic-action-btn {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+
+      /* Mobile Bottom-Sheet Modals */
       .comic-modal {
         align-items: flex-end !important;
         padding: 0 !important;
@@ -2740,10 +2864,11 @@
       .comic-modal-card {
         width: 100% !important;
         max-width: 100% !important;
+        max-height: 88vh !important;
         max-height: 88dvh !important;
         border-radius: 20px 20px 0 0 !important;
         border-bottom: none !important;
-        padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)) 16px !important;
+        padding: 18px 14px calc(24px + env(safe-area-inset-bottom, 0px)) 14px !important;
         transform: translateY(100%);
         transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.25, 1);
         overflow-y: auto !important;
@@ -2755,42 +2880,188 @@
       }
 
       .modal-close-btn {
-        top: 12px;
-        right: 14px;
-        width: 38px;
-        height: 38px;
-        font-size: 24px;
+        top: 10px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
       }
 
-      /* Compact topbar elements on narrow screens */
+      .comic-modal-card [style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px !important;
+      }
+
+      .arch-diagram-card {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      .arch-diagram-svg {
+        min-width: 480px !important;
+        width: 100% !important;
+      }
+    }
+
+    @media (max-width: 480px) {
       .navbar-title {
-        max-width: 150px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 13.5px !important;
+        max-width: 110px !important;
       }
+      .panel-tag {
+        max-width: calc(100% - 120px) !important;
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+      }
+      .panel-tech-spec-btn {
+        font-size: 9px !important;
+        padding: 2.5px 6px !important;
+      }
+      .narrator-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 2px !important;
+      }
+      .narrator-label { font-size: 10.5px !important; }
+      .narrator-stamp { font-size: 8.5px !important; }
+      .narrator-text { font-size: 11px !important; }
+    }
 
-      .nav-btn-text {
+    @media (max-width: 380px) {
+      #githubTopBtn {
         display: none !important;
       }
-      .nav-btn {
-        padding: 6px 8px !important;
-        min-width: 34px !important;
-        height: 34px !important;
-        justify-content: center !important;
+      .navbar-title {
+        max-width: 95px !important;
       }
+    }
 
-      .prestige-badge {
-        padding: 2px 6px;
+    /* Landscape Mobile Orientation */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .top-navbar {
+        height: 40px !important;
+        padding: 0 8px !important;
       }
-      .prestige-badge-top { font-size: 7px; }
-      .prestige-badge-main { font-size: 12px; }
+      .bottom-hud {
+        height: 42px !important;
+        padding: 0 8px !important;
+      }
+      .comic-page {
+        height: calc(100vh - 40px - 42px - 6px) !important;
+        height: calc(100dvh - 40px - 42px - 6px) !important;
+        padding: 4px !important;
+      }
+      .comic-panel {
+        flex-direction: row !important;
+        align-items: stretch !important;
+      }
+      .panel-art-frame {
+        width: 58% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        aspect-ratio: auto !important;
+        flex: 1 1 auto !important;
+      }
+      .narrator-box {
+        width: 42% !important;
+        height: auto !important;
+        margin: 4px !important;
+        overflow-y: auto !important;
+      }
+      .cover-spread-layout {
+        grid-template-columns: 1.1fr 0.9fr !important;
+        grid-template-rows: 1fr !important;
+      }
+      .cover-right-stage {
+        height: 100% !important;
+        max-height: none !important;
+        order: 1 !important;
+      }
+    }
 
-      .comic-action-btn {
-        padding: 6px 10px;
-        font-size: 12px;
-        min-height: 44px; /* WCAG touch target */
-      }
+    /* Artwork Lightbox Modal (Tap to Inspect Full Resolution) */
+    .artwork-lightbox-modal {
+      background: rgba(0, 0, 0, 0.96) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      z-index: 9999 !important;
+      padding: 10px !important;
+    }
+    .artwork-lightbox-modal .comic-modal-card {
+      background: #000000 !important;
+      border: 2px solid var(--accent-gold) !important;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(230, 184, 0, 0.3) !important;
+      padding: 14px !important;
+      max-width: 95vw !important;
+      max-height: 94vh !important;
+      max-height: 94dvh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 8px !important;
+      transform: none !important;
+    }
+    .artwork-lightbox-img-wrap {
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
+      max-height: 80dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .artwork-lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    }
+    .artwork-lightbox-caption {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent-gold);
+      letter-spacing: 0.8px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .panel-art-zoom-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 28;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+    .panel-art-zoom-btn:hover {
+      background: var(--accent-gold);
+      color: #000000;
+      transform: scale(1.08);
+    }
+    .panel-art-zoom-btn svg {
+      width: 16px;
+      height: 16px;
     }
 
   </style>
@@ -4560,6 +4831,17 @@
 
 
 
+  <!-- Artwork Lightbox Modal (Tap any illustration to view full-resolution uncropped) -->
+  <div class="comic-modal artwork-lightbox-modal" id="artworkLightboxModal" role="dialog" aria-modal="true" aria-label="Expanded Artwork View">
+    <div class="comic-modal-card">
+      <button class="modal-close-btn" id="closeLightboxBtn" onclick="comicEngine.closeModals()">&times;</button>
+      <div class="artwork-lightbox-img-wrap">
+        <img src="" alt="Expanded Comic Illustration" id="lightboxImg" class="artwork-lightbox-img">
+      </div>
+      <div class="artwork-lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
   <!-- Comic Toast Notification -->
   <div class="comic-toast" id="comicToast">COPIED TO CLIPBOARD!</div>
 
@@ -4828,6 +5110,9 @@
         this.sdvaSpecModal = document.getElementById('sdvaSpecModal');
         this.shortcutsModal = document.getElementById('shortcutsModal');
         this.skillsModal = document.getElementById('skillsModal');
+        this.artworkLightboxModal = document.getElementById('artworkLightboxModal');
+        this.lightboxImg = document.getElementById('lightboxImg');
+        this.lightboxCaption = document.getElementById('lightboxCaption');
         this.comicToast = document.getElementById('comicToast');
         this.sfxStampEl = document.getElementById('comicSfxStamp');
         this.hudSfxBtn = document.getElementById('hudSfxBtn');
@@ -4979,6 +5264,37 @@
             else this.prev();
           }
         }, { passive: true });
+
+        // Setup Art Frame Fullscreen Inspection
+        document.querySelectorAll('.panel-art-frame').forEach(frame => {
+          if (!frame.querySelector('.panel-art-zoom-btn')) {
+            const zoomBtn = document.createElement('button');
+            zoomBtn.className = 'panel-art-zoom-btn';
+            zoomBtn.title = 'View Full-Resolution Artwork';
+            zoomBtn.setAttribute('aria-label', 'View Full-Resolution Artwork');
+            zoomBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+            zoomBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const img = frame.querySelector('.panel-art-img');
+              if (img) {
+                const label = frame.closest('.comic-panel')?.querySelector('.narrator-label')?.textContent || img.alt;
+                this.openLightbox(img.src, label);
+              }
+            });
+            frame.appendChild(zoomBtn);
+          }
+        });
+      }
+
+      openLightbox(src, caption) {
+        this.closeModals();
+        if (this.artworkLightboxModal && this.lightboxImg) {
+          this.lightboxImg.src = src;
+          this.lightboxImg.alt = caption || 'Comic Illustration';
+          if (this.lightboxCaption) this.lightboxCaption.textContent = caption || '';
+          this.artworkLightboxModal.classList.add('active');
+          if (this.audio) this.audio.playComicPop();
+        }
       }
 
       openResumeModal() {
